@@ -1,0 +1,32 @@
+{
+  "name": "hw-70-zenith-mongoose",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "postinstall": "node scripts/prepare-db.js",
+    "start": "node --max-old-space-size=192 server/index.js",
+    "seed": "node --max-old-space-size=192 server/seed.js",
+    "test": "node --max-old-space-size=192 --test --test-reporter=spec --test-concurrency=1 test/api.test.js",
+    "build": "node scripts/build.js",
+    "demo": "node --max-old-space-size=96 scripts/preview.js",
+    "dev:api": "node --max-old-space-size=192 --watch server/index.js",
+    "dev:client": "vite --host 127.0.0.1",
+    "start:docker": "npm start -- --docker",
+    "seed:docker": "npm run seed -- --docker"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "mongodb-memory-server-core": "12.1.0",
+    "mongoose": "9.13.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.5"
+  }
+}
